@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex V4 | Trainer Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🔴 Pokédex <span>V4</span></div>
+    <nav>
+      <a href="#dex">Pokédex</a>
+      <a href="#trainer">Trainer</a>
+      <a href="#team">My Team</a>
+      <a href="#compare">Compare</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TRAINER DATABASE</p>
+      <h1>Discover every Pokémon.</h1>
+      <p>Search, collect, compare and build your dream team.</p>
+    </section>
+
+    <section id="trainer" class="panel trainer-panel">
+      <div>
+        <p class="eyebrow">TRAINER PROFILE</p>
+        <h2 id="profileTitle">Welcome, Trainer!</h2>
+        <p id="progressText">Caught: 0 / 1025</p>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+      <div class="profile-controls">
+        <input id="trainerName" maxlength="24" placeholder="Your trainer name">
+        <select id="trainerAvatar">
+          <option value="🧢">🧢 Trainer</option>
+          <option value="⚡">⚡ Electric</option>
+          <option value="🔥">🔥 Fire</option>
+          <option value="🌊">🌊 Water</option>
+          <option value="🌿">🌿 Grass</option>
+          <option value="👑">👑 Champion</option>
+        </select>
+        <button id="saveProfile">Save profile</button>
+      </div>
+    </section>
+
+    <section id="team" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR ADVENTURE</p>
+          <h2>My Pokémon Team <span id="teamCount">0/6</span></h2>
+        </div>
+      </div>
+      <div id="teamList" class="team-list">
+        <p class="muted">Your team is empty. Add Pokémon from their details.</p>
+      </div>
+    </section>
+
+    <section id="dex" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NATIONAL DATABASE</p>
+          <h2>Pokédex</h2>
+        </div>
+        <p id="resultCount" class="muted">Loading Pokémon...</p>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search by name or Pokédex number...">
+        <select id="typeFilter">
+          <option value="">All types</option>
+        </select>
+        <select id="generationFilter">
+          <option value="">All generations</option>
+          <option value="1">Generation I</option>
+          <option value="2">Generation II</option>
+          <option value="3">Generation III</option>
+          <option value="4">Generation IV</option>
+          <option value="5">Generation V</option>
+          <option value="6">Generation VI</option>
+          <option value="7">Generation VII</option>
+          <option value="8">Generation VIII</option>
+          <option value="9">Generation IX</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">All Pokémon</option>
+          <option value="seen">Seen</option>
+          <option value="caught">Caught</option>
+          <option value="favorites">Favorites</option>
+        </select>
+        <label class="shiny-toggle">
+          <input type="checkbox" id="shinyToggle">
+          Shiny mode ✨
+        </label>
+      </div>
+
+      <div id="pokemonGrid" class="pokemon-grid"></div>
+      <button id="loadMore" class="load-more">Load more Pokémon</button>
+    </section>
+
+    <section id="compare" class="panel">
+      <p class="eyebrow">BATTLE ANALYSIS</p>
+      <h2>Pokémon Comparison</h2>
+      <div class="compare-controls">
+        <select id="compareA"><option value="">Choose Pokémon 1</option></select>
+        <span>VS</span>
+        <select id="compareB"><option value="">Choose Pokémon 2</option></select>
+        <button id="compareButton">Compare</button>
+      </div>
+      <div id="comparisonResult"></div>
+    </section>
+  </main>
+
+  <div id="pokemonModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close-button" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Pokédex V4 · Fan-made project · Data provided by PokéAPI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
